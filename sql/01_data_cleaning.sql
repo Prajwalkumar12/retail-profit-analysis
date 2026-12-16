@@ -20,10 +20,6 @@ FROM orders_raw;
 -- Clean customers: dedupe with ROW_NUMBER, standardise text, unify dates
 DROP TABLE IF EXISTS customers;
 CREATE TABLE customers AS
-WITH ranked AS (
-    SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY customer_id) AS rn
-    FROM customers_raw
-)
 SELECT customer_id,
        customer_name,                                              -- name casing fixed in Power Query (Text.Proper)
        CONCAT(UPPER(LEFT(TRIM(city),1)), LOWER(SUBSTRING(TRIM(city),2))) AS city,
@@ -33,7 +29,10 @@ SELECT customer_id,
             THEN STR_TO_DATE(signup_date, '%d/%m/%Y')
             ELSE CAST(signup_date AS DATE) END                     AS signup_date,
        acquisition_channel
-FROM ranked
+FROM (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY customer_id) AS rn
+    FROM customers_raw
+) AS ranked
 WHERE rn = 1;
 
 -- Clean orders: dedupe + map ship_mode casing explicitly ('same day' -> 'Same Day')
