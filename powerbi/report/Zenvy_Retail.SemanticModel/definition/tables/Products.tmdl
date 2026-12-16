@@ -1,0 +1,49 @@
+table Products
+	lineageTag: 988c74c8-076d-4624-ad6b-b92588bf4b36
+
+	column product_id
+		dataType: string
+		lineageTag: 8c222943-bc07-422a-b78c-95cc1cfef109
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_name
+		dataType: string
+		lineageTag: 7424b3c4-0c22-41ed-a23b-628845fa3a6c
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		lineageTag: 534e2da2-66a9-4a62-bfef-7a3c83421047
+		summarizeBy: none
+		sourceColumn: category
+
+	column sub_category
+		dataType: string
+		lineageTag: 127f73f4-d838-4250-b1f2-be244910c3af
+		summarizeBy: none
+		sourceColumn: sub_category
+
+	column list_price
+		dataType: decimal
+		lineageTag: 94280311-4765-4bb9-b098-8bcc85c7cd23
+		summarizeBy: none
+		sourceColumn: list_price
+
+	column unit_cost
+		dataType: decimal
+		lineageTag: 6033304e-f12a-4940-9ae2-9feb3b0dbfcc
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "products_raw.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"list_price", Currency.Type}, {"unit_cost", Currency.Type}}, "en-US")
+				in
+				    Typed
+

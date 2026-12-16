@@ -1,0 +1,17 @@
+relationship 7203c4d7-214f-4496-b5d3-1dbebe4d8008
+	fromColumn: Sales.product_id
+	toColumn: Products.product_id
+
+relationship a0a0a8ae-adf0-44e5-b1fd-fcf31506554a
+	fromColumn: Sales.customer_id
+	toColumn: Customers.customer_id
+
+relationship e450e360-f11f-4af2-8edc-f14c7126b31a
+	fromColumn: Sales.order_date
+	toColumn: Date.Date
+
+relationship 01b9c76a-7964-420b-917c-041b82e741b4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Customers.signup_date
+	toColumn: LocalDateTable_8d298520-381c-40f5-8351-c4f0bd779361.Date
+

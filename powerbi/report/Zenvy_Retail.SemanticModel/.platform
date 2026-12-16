@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Zenvy_Retail"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "677180ca-3186-4318-964e-38bd6311db0e"
+  }
+}

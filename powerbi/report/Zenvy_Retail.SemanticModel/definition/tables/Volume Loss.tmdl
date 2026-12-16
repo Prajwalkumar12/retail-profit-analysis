@@ -1,0 +1,19 @@
+table 'Volume Loss'
+	lineageTag: 60be22bf-3007-4c05-91bc-c50cdb2beeb9
+
+	measure 'Volume Loss Value' = SELECTEDVALUE('Volume Loss'[Volume Loss], 0.3)
+		formatString: 0%
+		lineageTag: 9179761b-c8a0-4b2c-b2fb-35b443a36849
+
+	column 'Volume Loss'
+		dataType: double
+		formatString: 0%
+		lineageTag: 015b11a6-8b64-4b3e-be11-50d908abaef6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Volume Loss]
+
+	partition 'Volume Loss' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 0.6, 0.05), "Volume Loss", [Value])
+

@@ -1,0 +1,16 @@
+category,rnk,product_name,revenue,profit
+Beauty,1,Aurex Fragrance Neo,631400.0,249230.0
+Beauty,2,Nimbus Fragrance Plus,415061.0,184477.0
+Beauty,3,Pexa Fragrance Plus,372265.0,154711.0
+Electronics,1,Aurex Laptop Lite,15202233.0,600549.0
+Electronics,2,Kivo Laptop Pro,10910124.0,944259.0
+Electronics,3,Vanto Laptop Plus,10888288.0,130906.0
+Fashion,1,Sava Footwear Plus,1067804.0,378883.0
+Fashion,2,Orvia Footwear Pro,860960.0,288199.0
+Fashion,3,Tezla Footwear Pro,821774.0,264948.0
+Furniture,1,Pexa Sofa Neo,6149029.0,834976.0
+Furniture,2,Kivo Sofa Plus,4997422.0,938761.0
+Furniture,3,Vanto Sofa Max,4699887.0,591010.0
+Home & Kitchen,1,Pexa Appliance Pro,2573039.0,640354.0
+Home & Kitchen,2,Pexa Appliance Neo,1766339.0,494076.0
+Home & Kitchen,3,Orvia Appliance Neo,1536271.0,414699.0

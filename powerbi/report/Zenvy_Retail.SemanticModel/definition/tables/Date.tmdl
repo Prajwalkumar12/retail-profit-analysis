@@ -1,0 +1,61 @@
+table Date
+	lineageTag: 245ea91f-3cbc-4878-a9e7-eaa312c68f45
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd-mmm-yyyy
+		lineageTag: 0b7ad443-f759-4438-bb7c-e69542ccb3bf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f4090c6-8965-49f9-996f-49b6270ef0fa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column 'Month No'
+		dataType: int64
+		lineageTag: cb18630d-c321-40b3-a26c-9d1c7ec1cbca
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month No]
+
+	column Month
+		dataType: string
+		lineageTag: 8a319a0f-3a5b-4347-9459-94a227b6e6ce
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month No'
+
+	column Year-Month
+		dataType: string
+		lineageTag: 50445afa-f135-4012-9b0a-58c18e0fbb57
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year-Month]
+
+	column Quarter
+		dataType: string
+		lineageTag: def9e6e7-a2af-4872-9312-ec936655a35f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	column 'Sale Period'
+		dataType: string
+		lineageTag: 8025696b-2719-4069-b897-187f447c6244
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sale Period]
+
+	partition Date = calculated
+		mode: import
+		source = ADDCOLUMNS(CALENDAR(DATE(2024,1,1), DATE(2025,12,31)), "Year", YEAR([Date]), "Month No", MONTH([Date]), "Month", FORMAT([Date], "MMM"), "Year-Month", FORMAT([Date], "YYYY-MM"), "Quarter", "Q" & QUARTER([Date]), "Sale Period", IF(YEAR([Date]) = 2025 && MONTH([Date]) IN {6, 7, 10, 11}, "Mega Sale", "Regular"))
+

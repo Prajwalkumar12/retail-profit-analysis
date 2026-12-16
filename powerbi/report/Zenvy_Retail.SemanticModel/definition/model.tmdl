@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Customers","Products","Sales","_Measures","FolderPath","Orders","Returns"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Customers
+ref table Date
+ref table 'Discount Cap'
+ref table Products
+ref table Sales
+ref table 'Volume Loss'
+ref table _Measures
+ref table DateTableTemplate_731e0500-9e3a-4658-a23e-16b9fd5b7149
+ref table LocalDateTable_8d298520-381c-40f5-8351-c4f0bd779361
+

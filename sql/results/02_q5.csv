@@ -1,0 +1,10 @@
+sales_channel,ship_mode,orders,revenue,margin_pct
+Mobile App,Standard,2597,40183656.0,13.5
+Website,Standard,2145,36330677.0,13.2
+Marketplace,Standard,840,13763017.0,12.6
+Mobile App,Express,747,12539319.0,10.3
+Website,Express,682,11379709.0,10.7
+Marketplace,Express,263,4951738.0,9.5
+Mobile App,Same Day,270,4802753.0,5.9
+Website,Same Day,247,3460367.0,4.7
+Marketplace,Same Day,97,1256139.0,-1.7

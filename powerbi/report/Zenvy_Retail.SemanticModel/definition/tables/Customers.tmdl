@@ -1,0 +1,72 @@
+table Customers
+	lineageTag: f1d29e7b-4fbb-4488-bf54-6825b0c19aca
+
+	column customer_id
+		dataType: string
+		lineageTag: d5802386-5480-4127-9a20-12f1b1be7611
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_name
+		dataType: string
+		lineageTag: 7ffef061-a46a-4ebd-89a4-77ce3853b728
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column city
+		dataType: string
+		lineageTag: 1432df26-1ba1-4401-928c-f1209607609e
+		summarizeBy: none
+		sourceColumn: city
+
+	column state
+		dataType: string
+		lineageTag: 9118e513-3e1a-40c7-a962-370b6f08c81e
+		summarizeBy: none
+		sourceColumn: state
+
+	column region
+		dataType: string
+		lineageTag: 0cb455ee-5abd-46f9-a205-7b8a4288f24e
+		summarizeBy: none
+		sourceColumn: region
+
+	column segment
+		dataType: string
+		lineageTag: 80fca098-11b8-45e2-92a5-3dbf5258cfdc
+		summarizeBy: none
+		sourceColumn: segment
+
+	column signup_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 9e629ff6-8456-4a33-a1e6-e15f9c50ac3d
+		summarizeBy: none
+		sourceColumn: signup_date
+
+		variation Variation
+			isDefault
+			relationship: 01b9c76a-7964-420b-917c-041b82e741b4
+			defaultHierarchy: LocalDateTable_8d298520-381c-40f5-8351-c4f0bd779361.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column acquisition_channel
+		dataType: string
+		lineageTag: fe01216b-977b-4479-9832-61fd46723c09
+		summarizeBy: none
+		sourceColumn: acquisition_channel
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "customers_raw.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Cleaned = Table.TransformColumns(Promoted, {{"city", each Text.Proper(Text.Trim(_)), type text}, {"customer_name", each Text.Proper(Text.Trim(_)), type text}}),
+				    FixSegment = Table.ReplaceValue(Cleaned, "", "Unknown", Replacer.ReplaceValue, {"segment"}),
+				    FixDate = Table.TransformColumns(FixSegment, {{"signup_date", each if Text.Contains(_, "/") then Date.FromText(_, [Format="dd/MM/yyyy"]) else Date.FromText(_, [Format="yyyy-MM-dd"]), type date}}),
+				    Deduped = Table.Distinct(FixDate, {"customer_id"})
+				in
+				    Deduped
+

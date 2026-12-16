@@ -1,0 +1,122 @@
+// =====================================================================
+// DAX — create a table called _Measures (Enter data ▸ empty) and add these measures.
+// Model: Sales (fact) -> Products[product_id], Customers[customer_id], 'Date'[Date] (on Sales[order_date])
+// =====================================================================
+
+// ---------- Date table (Modeling ▸ New table) — mark as date table ----------
+Date =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2025, 12, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Month No", MONTH ( [Date] ),
+    "Month", FORMAT ( [Date], "MMM" ),
+    "Year-Month", FORMAT ( [Date], "YYYY-MM" ),
+    "Quarter", "Q" & QUARTER ( [Date] ),
+    "Mega Sale Month", IF ( YEAR ( [Date] ) = 2025 && MONTH ( [Date] ) IN { 6, 7, 10, 11 }, "Mega Sale", "Regular" )
+)
+
+// ---------- Calculated column on Sales: unit cost via RELATED ----------
+Unit Cost = RELATED ( Products[unit_cost] )
+
+// ---------- Core measures ----------
+Gross Sales = SUMX ( Sales, Sales[quantity] * Sales[unit_price] )
+
+Net Sales =
+SUMX (
+    Sales,
+    IF ( Sales[is_returned] = 1, 0, Sales[quantity] * Sales[unit_price] * ( 1 - Sales[discount_pct] ) )
+)
+
+Discount Amount =
+SUMX ( FILTER ( Sales, Sales[is_returned] = 0 ),
+       Sales[quantity] * Sales[unit_price] * Sales[discount_pct] )
+
+COGS = SUMX ( FILTER ( Sales, Sales[is_returned] = 0 ), Sales[quantity] * RELATED ( Products[unit_cost] ) )
+
+Profit =
+SUMX (
+    Sales,
+    IF (
+        Sales[is_returned] = 1,
+        -2 * Sales[shipping_cost],                                   // lost sale + shipping both ways
+        Sales[quantity] * Sales[unit_price] * ( 1 - Sales[discount_pct] )
+            - Sales[quantity] * RELATED ( Products[unit_cost] )
+            - Sales[shipping_cost]
+    )
+)
+
+Profit Margin % = DIVIDE ( [Profit], [Net Sales] )
+
+Orders = DISTINCTCOUNT ( Sales[order_id] )
+
+Customers = DISTINCTCOUNT ( Sales[customer_id] )
+
+Avg Order Value = DIVIDE ( [Net Sales], [Orders] )
+
+Return Rate % = DIVIDE ( SUM ( Sales[is_returned] ), COUNTROWS ( Sales ) )
+
+Avg Discount % = AVERAGE ( Sales[discount_pct] )
+
+// ---------- Time intelligence ----------
+Net Sales PY = CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+Profit PY = CALCULATE ( [Profit], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+Net Sales YoY % = DIVIDE ( [Net Sales] - [Net Sales PY], [Net Sales PY] )
+
+Profit YoY % = DIVIDE ( [Profit] - [Profit PY], [Profit PY] )
+
+Profit YTD = TOTALYTD ( [Profit], 'Date'[Date] )
+
+Profit 3M Rolling =
+CALCULATE ( [Profit], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH ) )
+
+// ---------- Diagnosis measures ----------
+Deep Discount Revenue Share % =
+DIVIDE ( CALCULATE ( [Net Sales], Sales[discount_band] = "25%+" ), [Net Sales] )
+
+Deep Discount Profit = CALCULATE ( [Profit], Sales[discount_band] = "25%+" )
+
+Profit Change vs PY = [Profit] - [Profit PY]
+
+Share of Profit Decline % =
+VAR TotalChange = CALCULATE ( [Profit Change vs PY], ALLSELECTED ( Products[category] ) )
+RETURN DIVIDE ( [Profit Change vs PY], TotalChange )
+
+Repeat Customer Rate % =
+VAR CustOrders =
+    ADDCOLUMNS ( VALUES ( Sales[customer_id] ), "@orders", CALCULATE ( DISTINCTCOUNT ( Sales[order_id] ) ) )
+RETURN DIVIDE ( COUNTROWS ( FILTER ( CustOrders, [@orders] > 1 ) ), COUNTROWS ( CustOrders ) )
+
+Profit per Customer = DIVIDE ( [Profit], [Customers] )
+
+// ---------- What-if (Modeling ▸ New parameter ▸ Numeric range) ----------
+// Creates table 'Discount Cap' with [Discount Cap Value] (0.05 to 0.40, step 0.05, default 0.15)
+// and 'Volume Loss' with [Volume Loss Value] (0 to 0.6, step 0.05, default 0.30)
+Scenario Profit =
+VAR Cap  = [Discount Cap Value]
+VAR Loss = [Volume Loss Value]
+VAR NormalReturn = 0.07
+RETURN
+    SUMX (
+        Sales,
+        IF (
+            Sales[discount_pct] <= Cap,
+            IF ( Sales[is_returned] = 1, -2 * Sales[shipping_cost],
+                 Sales[quantity] * Sales[unit_price] * ( 1 - Sales[discount_pct] )
+                     - Sales[quantity] * RELATED ( Products[unit_cost] ) - Sales[shipping_cost] ),
+            ( 1 - Loss ) * (
+                ( 1 - NormalReturn ) * ( Sales[quantity] * Sales[unit_price] * ( 1 - Cap )
+                    - Sales[quantity] * RELATED ( Products[unit_cost] ) - Sales[shipping_cost] )
+                + NormalReturn * ( -2 * Sales[shipping_cost] )
+            )
+        )
+    )
+
+Scenario Profit Uplift = [Scenario Profit] - [Profit]
+
+// ---------- Dynamic titles & conditional formatting helpers ----------
+Dashboard Title =
+"Revenue " & FORMAT ( [Net Sales YoY %], "+0%;-0%" ) & " but Profit " & FORMAT ( [Profit YoY %], "+0%;-0%" ) & " vs last year"
+
+Margin Color = IF ( [Profit Margin %] < 0, "#C00000", IF ( [Profit Margin %] < 0.10, "#ED7D31", "#2E7D32" ) )

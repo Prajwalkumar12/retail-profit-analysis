@@ -1,0 +1,81 @@
+product_id,product_name,category,sub_category,list_price,unit_cost
+P0001,Kivo Mobile Lite,Electronics,Mobiles,25029.0,19403.29
+P0002,Pexa Mobile Pro,Electronics,Mobiles,26889.0,21387.37
+P0003,Orvia Mobile Pro,Electronics,Mobiles,10069.0,8227.37
+P0004,Kivo Mobile Neo,Electronics,Mobiles,24749.0,19856.44
+P0005,Tezla Laptop Lite,Electronics,Laptops,40769.0,31642.05
+P0006,Vanto Laptop Plus,Electronics,Laptops,51689.0,42038.03
+P0007,Aurex Laptop Lite,Electronics,Laptops,63969.0,51506.27
+P0008,Kivo Laptop Pro,Electronics,Laptops,54949.0,41691.16
+P0009,Orvia Headphones Classic,Electronics,Headphones,3769.0,2811.59
+P0010,Vanto Headphones Lite,Electronics,Headphones,5139.0,4061.2
+P0011,Tezla Headphones Pro,Electronics,Headphones,4789.0,3681.08
+P0012,Tezla Headphones Plus,Electronics,Headphones,5849.0,4741.57
+P0013,Orvia Smartwatch Plus,Electronics,Smartwatches,12229.0,9247.35
+P0014,Vanto Smartwatch Max,Electronics,Smartwatches,8329.0,6200.25
+P0015,Aurex Smartwatch Pro,Electronics,Smartwatches,4429.0,3517.86
+P0016,Rumi Smartwatch Max,Electronics,Smartwatches,11809.0,9641.64
+P0017,Pexa Chair Pro,Furniture,Chairs,5929.0,4096.54
+P0018,Orvia Chair Max,Furniture,Chairs,7229.0,4903.16
+P0019,Kivo Chair Lite,Furniture,Chairs,4169.0,2911.21
+P0020,Rumi Chair Lite,Furniture,Chairs,5039.0,3587.2
+P0021,Quilo Table Max,Furniture,Tables,11559.0,8360.48
+P0022,Vanto Table Max,Furniture,Tables,15499.0,10645.73
+P0023,Aurex Table Neo,Furniture,Tables,17479.0,12608.19
+P0024,Sava Table Classic,Furniture,Tables,10809.0,7406.14
+P0025,Kivo Sofa Plus,Furniture,Sofas,43249.0,29183.68
+P0026,Kivo Sofa Classic,Furniture,Sofas,25399.0,16903.42
+P0027,Pexa Sofa Neo,Furniture,Sofas,47119.0,33527.03
+P0028,Vanto Sofa Max,Furniture,Sofas,44089.0,31728.69
+P0029,Vanto Bookshelf Pro,Furniture,Bookshelves,6019.0,4242.26
+P0030,Kivo Bookshelf Lite,Furniture,Bookshelves,4269.0,2873.11
+P0031,Orvia Bookshelf Max,Furniture,Bookshelves,7179.0,5010.77
+P0032,Kivo Bookshelf Pro,Furniture,Bookshelves,6609.0,4748.9
+P0033,Kivo Men's Wear Plus,Fashion,Men's Wear,2119.0,1171.69
+P0034,Pexa Men's Wear Plus,Fashion,Men's Wear,1939.0,1045.54
+P0035,Quilo Men's Wear Pro,Fashion,Men's Wear,669.0,365.62
+P0036,Quilo Men's Wear Max,Fashion,Men's Wear,1119.0,609.82
+P0037,Orvia Women's Wear Neo,Fashion,Women's Wear,3089.0,1653.75
+P0038,Pexa Women's Wear Neo,Fashion,Women's Wear,859.0,462.12
+P0039,Kivo Women's Wear Classic,Fashion,Women's Wear,1519.0,848.98
+P0040,Nimbus Women's Wear Classic,Fashion,Women's Wear,2259.0,1277.72
+P0041,Orvia Footwear Pro,Fashion,Footwear,3619.0,1971.82
+P0042,Sava Footwear Plus,Fashion,Footwear,4239.0,2253.81
+P0043,Pexa Footwear Neo,Fashion,Footwear,989.0,521.65
+P0044,Tezla Footwear Pro,Fashion,Footwear,3859.0,2114.36
+P0045,Quilo Accessory Lite,Fashion,Accessories,569.0,312.98
+P0046,Orvia Accessory Lite,Fashion,Accessories,559.0,313.49
+P0047,Quilo Accessory Plus,Fashion,Accessories,1059.0,575.52
+P0048,Pexa Accessory Lite,Fashion,Accessories,809.0,450.75
+P0049,Orvia Cookware Classic,Home & Kitchen,Cookware,2139.0,1333.02
+P0050,Quilo Cookware Pro,Home & Kitchen,Cookware,1239.0,842.55
+P0051,Sava Cookware Plus,Home & Kitchen,Cookware,4159.0,2757.34
+P0052,Sava Cookware Pro,Home & Kitchen,Cookware,1779.0,1210.6
+P0053,Pexa Appliance Pro,Home & Kitchen,Appliances,9789.0,6500.85
+P0054,Orvia Appliance Neo,Home & Kitchen,Appliances,6489.0,4121.78
+P0055,Tezla Appliance Classic,Home & Kitchen,Appliances,2959.0,2000.78
+P0056,Pexa Appliance Neo,Home & Kitchen,Appliances,6559.0,4136.46
+P0057,Vanto Decor Plus,Home & Kitchen,Decor,1039.0,680.7
+P0058,Vanto Decor Plus,Home & Kitchen,Decor,769.0,517.68
+P0059,Quilo Decor Pro,Home & Kitchen,Decor,1989.0,1321.22
+P0060,Nimbus Decor Classic,Home & Kitchen,Decor,1309.0,861.68
+P0061,Sava Storage Lite,Home & Kitchen,Storage,1179.0,777.83
+P0062,Aurex Storage Lite,Home & Kitchen,Storage,429.0,276.5
+P0063,Nimbus Storage Neo,Home & Kitchen,Storage,359.0,233.21
+P0064,Nimbus Storage Neo,Home & Kitchen,Storage,789.0,494.62
+P0065,Rumi Skincare Classic,Beauty,Skincare,409.0,206.29
+P0066,Kivo Skincare Plus,Beauty,Skincare,509.0,265.32
+P0067,Rumi Skincare Classic,Beauty,Skincare,1149.0,565.7
+P0068,Sava Skincare Classic,Beauty,Skincare,1169.0,556.61
+P0069,Pexa Haircare Classic,Beauty,Haircare,1159.0,578.47
+P0070,Aurex Haircare Neo,Beauty,Haircare,979.0,469.07
+P0071,Kivo Haircare Neo,Beauty,Haircare,689.0,344.18
+P0072,Tezla Haircare Max,Beauty,Haircare,1139.0,573.58
+P0073,Quilo Fragrance Lite,Beauty,Fragrances,2319.0,1132.48
+P0074,Pexa Fragrance Plus,Beauty,Fragrances,1859.0,931.42
+P0075,Nimbus Fragrance Plus,Beauty,Fragrances,2199.0,1046.9
+P0076,Aurex Fragrance Neo,Beauty,Fragrances,3439.0,1787.62
+P0077,Pexa Makeup Classic,Beauty,Makeup,539.0,270.96
+P0078,Nimbus Makeup Classic,Beauty,Makeup,479.0,243.63
+P0079,Kivo Makeup Neo,Beauty,Makeup,779.0,395.71
+P0080,Pexa Makeup Neo,Beauty,Makeup,1539.0,790.17

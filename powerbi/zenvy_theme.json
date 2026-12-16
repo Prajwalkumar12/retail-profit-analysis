@@ -1,0 +1,13 @@
+{
+  "name": "Zenvy Retail",
+  "dataColors": ["#1F3864", "#2E75B6", "#9DC3E6", "#ED7D31", "#C00000", "#70AD47", "#7F7F7F", "#FFC000"],
+  "background": "#FFFFFF",
+  "foreground": "#1F3864",
+  "tableAccent": "#2E75B6",
+  "good": "#2E7D32", "neutral": "#FFC000", "bad": "#C00000",
+  "textClasses": {
+    "title":  { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#1F3864" },
+    "label":  { "fontFace": "Segoe UI", "fontSize": 10, "color": "#404040" },
+    "callout":{ "fontFace": "Segoe UI Semibold", "fontSize": 26, "color": "#1F3864" }
+  }
+}

@@ -1,0 +1,114 @@
+table Sales
+	lineageTag: 7bfea158-1a2c-4191-aa8c-619ce0745543
+
+	column order_id
+		dataType: string
+		lineageTag: c930df60-b70b-4f3b-b844-3d8a15264f62
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column line_no
+		dataType: int64
+		lineageTag: 75084fb5-9556-41cf-abc9-0fb04635a002
+		summarizeBy: none
+		sourceColumn: line_no
+
+	column product_id
+		dataType: string
+		lineageTag: 00045fdc-79f4-4004-bdec-4215fc4cd8f4
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column quantity
+		dataType: int64
+		lineageTag: 965a9aad-68ce-4bba-a49a-9e4e98be13e2
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column unit_price
+		dataType: decimal
+		lineageTag: 9b44e986-63d3-4c17-a4be-e764d29482b0
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column discount_pct
+		dataType: double
+		formatString: 0%
+		lineageTag: fe187065-2125-4baf-8ccf-d0e11506409f
+		summarizeBy: none
+		sourceColumn: discount_pct
+
+	column shipping_cost
+		dataType: decimal
+		lineageTag: 2d685d9c-199c-4d97-bf46-a14984e8ada3
+		summarizeBy: none
+		sourceColumn: shipping_cost
+
+	column line_key
+		dataType: string
+		lineageTag: ccf2301c-47e5-4dd3-84d1-a1a1f382d97a
+		summarizeBy: none
+		sourceColumn: line_key
+
+	column order_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 116de025-c022-460f-b388-587209856be1
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_id
+		dataType: string
+		lineageTag: 2c0d07b6-62f8-4c04-87f3-b913bf7e51ef
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column ship_mode
+		dataType: string
+		lineageTag: e2473cf3-e0c5-46a5-815b-92a4e894485e
+		summarizeBy: none
+		sourceColumn: ship_mode
+
+	column sales_channel
+		dataType: string
+		lineageTag: e5d9c046-8d7a-4373-9c92-6f7958f59b7e
+		summarizeBy: none
+		sourceColumn: sales_channel
+
+	column return_reason
+		dataType: string
+		lineageTag: 54b67f32-78ce-4143-b4eb-d76adc54f765
+		summarizeBy: none
+		sourceColumn: return_reason
+
+	column is_returned
+		dataType: int64
+		lineageTag: 5f1fcbdb-ff87-4a22-8fc3-6b7a814b4bf0
+		summarizeBy: none
+		sourceColumn: is_returned
+
+	column discount_band
+		dataType: string
+		lineageTag: 75dd6f77-7542-467d-b236-309942e69db0
+		summarizeBy: none
+		sourceColumn: discount_band
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "order_items_raw.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"line_no", Int64.Type}, {"quantity", Int64.Type}, {"unit_price", Currency.Type}, {"discount_pct", type number}, {"shipping_cost", Currency.Type}}, "en-US"),
+				    LineKey = Table.AddColumn(Typed, "line_key", each [order_id] & "-" & Text.From([line_no]), type text),
+				    MergeOrders = Table.NestedJoin(LineKey, {"order_id"}, Orders, {"order_id"}, "o", JoinKind.Inner),
+				    ExpandOrders = Table.ExpandTableColumn(MergeOrders, "o", {"order_date", "customer_id", "ship_mode", "sales_channel"}),
+				    MergeReturns = Table.NestedJoin(ExpandOrders, {"line_key"}, Returns, {"line_key"}, "r", JoinKind.LeftOuter),
+				    ExpandReturns = Table.ExpandTableColumn(MergeReturns, "r", {"return_reason"}),
+				    IsReturned = Table.AddColumn(ExpandReturns, "is_returned", each if [return_reason] = null then 0 else 1, Int64.Type),
+				    Band = Table.AddColumn(IsReturned, "discount_band", each if [discount_pct] = 0 then "0%" else if [discount_pct] <= 0.15 then "1-15%" else if [discount_pct] < 0.25 then "16-24%" else "25%+", type text)
+				in
+				    Band
+

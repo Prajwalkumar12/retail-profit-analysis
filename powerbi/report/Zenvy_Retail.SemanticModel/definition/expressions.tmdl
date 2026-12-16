@@ -1,0 +1,26 @@
+expression FolderPath = "C:\Users\prajwal\Downloads\Retail-Profit-Analysis\data\raw\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 646cb12d-6bc3-4f12-a9b6-ddbc9899a6f9
+
+	annotation PBI_ResultType = Text
+
+expression Orders =
+		let
+		    Source = Csv.Document(File.Contents(FolderPath & "orders_raw.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    Typed = Table.TransformColumnTypes(Promoted, {{"order_date", type date}}, "en-US"),
+		    FixShipMode = Table.TransformColumns(Typed, {{"ship_mode", Text.Proper, type text}}),
+		    Deduped = Table.Distinct(FixShipMode)
+		in
+		    Deduped
+	lineageTag: ebafe984-3ed4-4d4d-b733-716fe2b4d6a0
+
+expression Returns =
+		let
+		    Source = Csv.Document(File.Contents(FolderPath & "returns_raw.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    Typed = Table.TransformColumnTypes(Promoted, {{"line_no", Int64.Type}, {"return_date", type date}}, "en-US"),
+		    LineKey = Table.AddColumn(Typed, "line_key", each [order_id] & "-" & Text.From([line_no]), type text)
+		in
+		    LineKey
+	lineageTag: 1aead9c3-2d60-4f87-94ae-ada1cd2542f2
+

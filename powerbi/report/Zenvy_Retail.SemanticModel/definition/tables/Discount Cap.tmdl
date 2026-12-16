@@ -1,0 +1,19 @@
+table 'Discount Cap'
+	lineageTag: 4894e4cf-10ad-48bd-b88c-8f0c23373ead
+
+	measure 'Discount Cap Value' = SELECTEDVALUE('Discount Cap'[Discount Cap], 0.15)
+		formatString: 0%
+		lineageTag: 2e999461-9bd3-40aa-a5eb-a68041c3c851
+
+	column 'Discount Cap'
+		dataType: double
+		formatString: 0%
+		lineageTag: 9e1dfefb-8342-4702-aca7-1ae518b2fef2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Discount Cap]
+
+	partition 'Discount Cap' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0.05, 0.4, 0.05), "Discount Cap", [Value])
+
